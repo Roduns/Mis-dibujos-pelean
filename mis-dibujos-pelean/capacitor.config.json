@@ -1,0 +1,9 @@
+{
+  "appId": "com.misdibujospelean.app",
+  "appName": "Mis Dibujos Pelean",
+  "webDir": "www",
+  "backgroundColor": "#F3F0FF",
+  "server": {
+    "androidScheme": "https"
+  }
+}

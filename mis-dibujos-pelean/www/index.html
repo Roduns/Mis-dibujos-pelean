@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1B1464">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mis Dibujos Pelean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+ <!-- ============ PANTALLA 1: DIBUJAR ============ -->
+ <section id="draw">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1B1464" stroke-width="3" stroke-linecap="round"><circle cx="17" cy="8" r="4.5"/><path d="M17 13v10M17 17l-7 4M17 17l7-4M17 23l-6 8M17 23l6 8"/></svg>
+    </div>
+    <div class="ttl"><h1>Mis Dibujos Pelean</h1><p>Dibuja un luchador. Míralo cobrar vida.</p></div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </header>
+
+  <div class="draw">
+    <div class="sheet">
+      <div class="hint"><span>Tu luchador</span><span>Dibújalo mirando a la derecha</span></div>
+      <canvas id="pad" width="640" height="480"></canvas>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h2>Pincel</h2>
+        <div class="swatches" id="swatches"></div>
+        <div class="sizes" id="sizes"></div>
+        <div class="tools">
+          <button class="btn on" id="pen">Lápiz</button>
+          <button class="btn" id="eraser">Borrador</button>
+          <button class="btn" id="undo">Deshacer</button>
+          <button class="btn" id="clear">Borrar todo</button>
+          <button class="btn wide" id="upload">Subir o tomar foto</button>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+
+      <div class="card">
+        <h2>Mis luchadores</h2>
+        <button class="btn wide" id="save">Guardar este dibujo</button>
+        <div class="gallery" id="gallery"></div>
+      </div>
+
+      <div class="card">
+        <h2>Escenario</h2>
+        <div class="stages" id="stages"></div>
+        <label class="field">Rival
+          <select id="rival"><option value="cpu">Monstruo de la computadora</option></select>
+        </label>
+      </div>
+
+      <button class="go" id="play">¡A pelear!</button>
+    </aside>
+  </div>
+ </section>
+
+ <!-- ============ PANTALLA 2: COMBATE ============ -->
+ <section id="fight">
+  <div class="frame"><div id="game"></div></div>
+  <div class="rotate">Para jugar mejor, gira el teléfono en horizontal.</div>
+  <div class="pads">
+    <div class="grp">
+      <button class="k move" data-k="left" aria-label="Izquierda">◀</button>
+      <button class="k move" data-k="right" aria-label="Derecha">▶</button>
+      <button class="k move" data-k="jump" aria-label="Saltar">▲</button>
+    </div>
+    <div class="grp">
+      <button class="k atk" data-a="0">Golpe<em>1</em></button>
+      <button class="k atk" data-a="1">Patada<em>2</em></button>
+      <button class="k atk" data-a="2">Empujón<em>3</em></button>
+      <button class="k atk" data-a="3">Bola<em>4</em></button>
+      <button class="k atk" data-a="4">Escudo<em>5</em></button>
+    </div>
+  </div>
+  <div class="hintline">Teclado: flechas o A / D para moverte, ↑ para saltar, teclas 1 a 5 para atacar.</div>
+ </section>
+</div>
+
+<!-- ============ RESULTADO ============ -->
+<div id="over"><div class="modal">
+  <h2 id="overText"></h2>
+  <p id="overSub"></p>
+  <div class="row">
+    <button class="go" id="again">Revancha</button>
+    <button class="go alt" id="back">Volver a dibujar</button>
+  </div>
+</div></div>
+
+<div id="toast" role="status"></div>
+
+<script src="js/loader.js"></script>
+</body>
+</html>
